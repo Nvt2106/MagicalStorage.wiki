@@ -24,14 +24,58 @@ Defining an entity is the same as doing in Entity Framework, except following:
 - Don't need to define Id property for one-to-one relation property
 - Can use [Unique] attribute to define unique constraints
 
-For example:
+Examples:
 - Define a standalone entity:
 ``` C#
 [EntityType]
-public class User
+public class MEAPUser
 {
     public string Username { get; set; }
     public string Password { get; set; }
+}
+```
+
+- Define one-to-one relationship:
+``` C#
+[EntityType]
+public class MEAPApplication
+{
+    public string ApplicationName { get; set; }
+    public virtual MEAPUser MEAPUser { get; set; } // must be virtual and name the same as class name
+}
+```
+
+- Define one-to-many relationship:
+``` C#
+[EntityType]
+public class Platform
+{
+    public string PlatformName { get; set; }
+    public virtual List<MEAPApplication> Applications { get; set; } // must be virtual and List<T>
+}
+```
+
+- Define unique constraints:
+``` C#
+[EntityType]
+public class MEAPUser
+{
+    [Unique]
+    public string Username { get; set; }
+    public string Password { get; set; }
+}
+```
+
+In case a constraint is for more than one property, a string can be used to group those properties:
+``` C#
+[EntityType]
+public class MEAPApplication
+{
+    [Unique("UniqueAppName4EachUser")]
+    public string ApplicationName { get; set; }
+
+    [Unique("UniqueAppName4EachUser")]
+    public virtual MEAPUser MEAPUser { get; set; } // must be virtual and name the same as class name
 }
 ```
 
