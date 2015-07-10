@@ -132,11 +132,17 @@ var classroom = new Classroom()
 classroom.People.Add(person);
 
 List<MSError> errors = null;
-context.Save(classroom, out errors); // Save both classroom and person
+var savedEntity = context.Save(classroom, out errors); // Save both classroom and person
 if (errors != null) {
     // TODO: error handling here
 }
+```
+
+### Delete Data
+To delete an entity, just call MSEntityContext.Delete function:
 ``` C#
+context.Delete(savedEntity);
+```
+Remember that, it only deletes entity itself. All relationships will NOT be deleted.
 
 ### Get / Search Data
-### Delete Data
