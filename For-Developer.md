@@ -104,6 +104,13 @@ For MSSQLRepository or MySQLRepository, connectionString must be defined in .con
 ```
 
 ### Initialize Context
+MSEntityContext is main class of this framework. Each context is associated with one and only one repository.
+
+When defining a context, all types of entities must be specified to the context:
+``` C#
+var context = new MSEntityContext(repository, typeof(MEAPUser), typeof(Platform), typeof(MEAPApplication));
+```
+
 ### Save Data
 ### Get / Search Data
 ### Delete Data
