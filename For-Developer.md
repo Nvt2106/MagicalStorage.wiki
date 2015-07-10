@@ -117,5 +117,26 @@ var context = new MSEntityContext(repository,
 ```
 
 ### Save Data
+Saving entity data is super easy, using MSEntityContext.Save function. It saves entity itself and all its relationships:
+``` C#
+var person = new Person()
+{
+    FirstName = "Adam",
+    LastName = "Smith"
+};
+var classroom = new Classroom()
+{
+    ClassroomName = "CLassA",
+    People = new List<Person>();
+};
+classroom.People.Add(person);
+
+List<MSError> errors = null;
+context.Save(classroom, out errors); // Save both classroom and person
+if (errors != null) {
+    // TODO: error handling here
+}
+``` C#
+
 ### Get / Search Data
 ### Delete Data
