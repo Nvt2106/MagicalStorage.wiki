@@ -18,6 +18,10 @@ Known Issues
 
 Full Documentation
 ------------------
+### Installation
+
+Please view [MagicalStorage on nuget](https://www.nuget.org/packages/MagicalStorage/)
+
 ### Define Entity
 Defining an entity is the same as doing in Entity Framework, except following:
 - Add [EntityType] attribute to class
