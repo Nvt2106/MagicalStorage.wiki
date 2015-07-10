@@ -31,6 +31,7 @@ Examples:
 public class MEAPUser
 {
     public string Username { get; set; }
+    public string DisplayName { get; set; }
 }
 ```
 
@@ -148,4 +149,25 @@ context.Delete(savedEntity);
 ```
 Remember that, it only deletes entity itself. All relationships will NOT be deleted.
 
-### Get / Search Data
+### Query Data
+Query Data is still easy, just a little more complex than saving or deleting.
+
+- To get all entities (without any filter condition):
+``` C#
+var list = context.GetAll<Platform>();
+```
+
+- To filter entity by one of its property:
+``` C#
+var condition = new MSCondition("Username", "Admin", MSCompareOperator.Like);
+var list = context.Search<MEAPUser>(condition);
+```
+
+- To filter entity by many properties:
+``` C#
+var conditions = new MSConditions();
+conditions.Add(("Username", "Admin", MSCompareOperator.Like);
+conditions.Add(("DisplayName", "Admin", MSCompareOperator.Like);
+var list = context.Search<MEAPUser>(conditions);
+```
+
