@@ -96,7 +96,12 @@ var repository = new MSSQLRepository();
 ```
 For ImMemoryRepository, no configuration is required, since all entity data is saved to memory (and lost when application is shutdown or restarted, so usually this repository is used for testing logic purpose).
 
-For MSSQLRepository or MySQLRepository, connectionString must be defined in .config file.
+For MSSQLRepository or MySQLRepository, connectionString must be defined in .config file. For example:
+``` C#
+<connectionStrings>
+    <add name="Connection" connectionString="Data Source=localhost;Initial Catalog=TestDB;User ID=sa;Password=sa@12345" providerName="System.Data.SqlClient" />
+</connectionStrings>
+```
 
 ### Initialize Context
 ### Save Data
