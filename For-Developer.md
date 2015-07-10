@@ -99,7 +99,9 @@ For ImMemoryRepository, no configuration is required, since all entity data is s
 For MSSQLRepository or MySQLRepository, connectionString must be defined in .config file. For example:
 ``` C#
 <connectionStrings>
-    <add name="Connection" connectionString="Data Source=localhost;Initial Catalog=TestDB;User ID=sa;Password=sa@12345" providerName="System.Data.SqlClient" />
+    <add name="Connection" connectionString="Data Source=localhost;
+         Initial Catalog=TestDB;User ID=sa;Password=sa@12345"
+         providerName="System.Data.SqlClient" />
 </connectionStrings>
 ```
 
@@ -108,7 +110,10 @@ MSEntityContext is main class of this framework. Each context is associated with
 
 When defining a context, all types of entities must be specified to the context:
 ``` C#
-var context = new MSEntityContext(repository, typeof(MEAPUser), typeof(Platform), typeof(MEAPApplication));
+var context = new MSEntityContext(repository,
+                     typeof(MEAPUser),
+                     typeof(Platform),
+                     typeof(MEAPApplication));
 ```
 
 ### Save Data
