@@ -31,7 +31,6 @@ Examples:
 public class MEAPUser
 {
     public string Username { get; set; }
-    public string Password { get; set; }
 }
 ```
 
@@ -64,7 +63,6 @@ public class MEAPUser
 {
     [Unique]
     public string Username { get; set; }
-    public string Password { get; set; }
 }
 ```
 
@@ -119,20 +117,25 @@ var context = new MSEntityContext(repository,
 ### Save Data
 Saving entity data is super easy, using MSEntityContext.Save function. It saves entity itself and all its relationships:
 ``` C#
-var person = new Person()
+var platform = new Platform()
 {
-    FirstName = "Adam",
-    LastName = "Smith"
+    PlatformName = "iOS",
+    Applications = new List<MEAPApplication>()
 };
-var classroom = new Classroom()
+var user = new MEAPUser()
 {
-    ClassroomName = "CLassA",
-    People = new List<Person>();
+    Username = "Admin"
 };
-classroom.People.Add(person);
+var application = new MEAPApplication()
+{
+    ApplicationName = "TestApp",
+    MEAPUser = user
+};
+platform.Applications.Add(application);
 
 List<MSError> errors = null;
-var savedEntity = context.Save(classroom, out errors); // Save both classroom and person
+// Save all 3 platform, application and user entities
+var savedEntity = context.Save(platform, out errors);
 if (errors != null) {
     // TODO: error handling here
 }
