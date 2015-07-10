@@ -8,10 +8,19 @@ Features
 --------
 - [x] Support MSSQL, MySQL, InMemory (usually for testing purpose during development of your system)
 - [x] Support Unique attribute in Entity declaration (not available in Entity Framework)
-- [x] Automatically generate database objects (tables, stored procedures) for MSSQL, MySQL
-- [x] TODO: support other types such as Oracle, MongoDB, DB2, etc
+- [x] Automatically generate database objects (tables, stored procedures)
+- [ ] TODO: support other types such as Oracle, MongoDB, DB2, etc
 
 Known Issues
 ------------
 1. One to many relation: DO NOT initialize value in constructor, otherwise it will not be loaded from persist storage
 2. One to one relation: property name must be the same class name
+
+Full Documentation
+------------------
+### Define Entity
+### Define Repository
+### Initialize Context
+### Save Data
+### Get / Search Data
+### Delete Data
