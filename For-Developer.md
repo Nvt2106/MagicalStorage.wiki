@@ -41,7 +41,8 @@ public class MEAPUser
 public class MEAPApplication
 {
     public string ApplicationName { get; set; }
-    public virtual MEAPUser MEAPUser { get; set; } // must be virtual and name the same as class name
+    // must be virtual and name the same as class name
+    public virtual MEAPUser MEAPUser { get; set; }
 }
 ```
 
@@ -51,7 +52,8 @@ public class MEAPApplication
 public class Platform
 {
     public string PlatformName { get; set; }
-    public virtual List<MEAPApplication> Applications { get; set; } // must be virtual and List<T>
+    // must be virtual and List<T>
+    public virtual List<MEAPApplication> Applications { get; set; }
 }
 ```
 
@@ -74,8 +76,9 @@ public class MEAPApplication
     [Unique("UniqueAppName4EachUser")]
     public string ApplicationName { get; set; }
 
+    // must be virtual and name the same as class name
     [Unique("UniqueAppName4EachUser")]
-    public virtual MEAPUser MEAPUser { get; set; } // must be virtual and name the same as class name
+    public virtual MEAPUser MEAPUser { get; set; }
 }
 ```
 
