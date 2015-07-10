@@ -167,7 +167,22 @@ var list = context.Search<MEAPUser>(condition);
 ``` C#
 var conditions = new MSConditions();
 conditions.Add(("Username", "Admin", MSCompareOperator.Like);
-conditions.Add(("DisplayName", "Admin", MSCompareOperator.Like);
+conditions.Add(("DisplayName", MSCompareOperator.Exists);
 var list = context.Search<MEAPUser>(conditions);
+```
+
+- To return limit number of records:
+``` C#
+var condition = new MSCondition("Username", "Admin", MSCompareOperator.Like);
+var pageSetting = new MSPageSetting(50, 1); // first page and max = 50 records
+var list = context.Search<MEAPUser>(condition, pageSetting);
+```
+
+- To return sorted records:
+``` C#
+var condition = new MSCondition("Username", "Admin", MSCompareOperator.Like);
+var pageSetting = new MSPageSetting(50, 1);
+pageSetting.AddSortInfo(new MSSortInfo("Username"));
+var list = context.Search<MEAPUser>(condition, pageSetting);
 ```
 
