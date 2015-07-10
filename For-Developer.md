@@ -83,6 +83,21 @@ public class MEAPApplication
 ```
 
 ### Define Repository
+Repository is where entity data is actual stored.
+
+Following repositories are available in this version:
+- [x] MSSQLRepository
+- [x] MySQLRepository
+- [x] InMemoryRepository
+
+To define repository, just create a new class instance:
+``` C#
+var repository = new MSSQLRepository();
+```
+For ImMemoryRepository, no configuration is required, since all entity data is saved to memory (and lost when application is shutdown or restarted, so usually this repository is used for testing logic purpose).
+
+For MSSQLRepository or MySQLRepository, connectionString must be defined in .config file.
+
 ### Initialize Context
 ### Save Data
 ### Get / Search Data
