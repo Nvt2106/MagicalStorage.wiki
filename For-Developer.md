@@ -1,6 +1,17 @@
 # Welcome to the MagicalStorage wiki!
+This is an alternative for Entity Framework, built to aim following objectives:
+- Support as many as possible types of persist storage (MSSQL, MySQL, DB2, Oracle, MongoDB, File, Memory, etc)
+- Support essential features which not (yet) available in Entity Framework, such as defining unique constraints
+- Super easy to use (even for developer without any database knowledge)
 
-Known Issues:
--------------
+Features
+--------
+- [x] Support MSSQL, MySQL, InMemory (usually for testing purpose during development of your system)
+- [x] Support Unique attribute in Entity declaration (not available in Entity Framework)
+- [x] Automatically generate database objects (tables, stored procedures) for MSSQL, MySQL
+- [x] TODO: support other types such as Oracle, MongoDB, DB2, etc
+
+Known Issues
+------------
 1. One to many relation: DO NOT initialize value in constructor, otherwise it will not be loaded from persist storage
 2. One to one relation: property name must be the same class name
