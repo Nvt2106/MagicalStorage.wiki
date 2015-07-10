@@ -23,16 +23,17 @@ Defining an entity is the same as doing in Entity Framework, except following:
 - Add [EntityType] attribute to class
 - Don't need to define Id property for one-to-one relation property
 - Can use [Unique] attribute to define unique constraints
+
 For example:
 - Define a standalone entity:
-''' C#
+``` C#
 [EntityType]
 public class User
 {
     public string Username { get; set; }
     public string Password { get; set; }
 }
-'''
+```
 
 ### Define Repository
 ### Initialize Context
