@@ -20,7 +20,7 @@ Full Documentation
 ------------------
 ### Installation
 
-Please view [MagicalStorage on nuget](https://www.nuget.org/packages/MagicalStorage/)
+Please view [MagicalStorage](https://www.nuget.org/packages/MagicalStorage/) and [MagicalStorage SQL Repository](https://www.nuget.org/packages/MagicalStorage.Repository.SQL) on nuget.
 
 ### Define Entity
 Defining an entity is the same as doing in Entity Framework, except following:
